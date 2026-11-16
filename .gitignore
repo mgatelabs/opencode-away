@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Local secrets — never commit your Pushover credentials
+.env
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/

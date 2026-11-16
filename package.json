@@ -1,0 +1,37 @@
+{
+  "name": "opencode-away",
+  "version": "1.0.0",
+  "description": "Pushover 'you were away' notifications for OpenCode sessions",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "mgatelabs",
+    "url": "https://github.com/mgatelabs"
+  },
+  "homepage": "https://github.com/mgatelabs/opencode-away#readme",
+  "main": "away-notify.ts",
+  "exports": {
+    ".": "./away-notify.ts"
+  },
+  "files": [
+    "away-notify.ts",
+    "away-notify.sample.json",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "plugin",
+    "pushover",
+    "notifications"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mgatelabs/opencode-away.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mgatelabs/opencode-away/issues"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "OpenCode",
+  "message": "Your AI task finished after {seconds} seconds.",
+  "minThresholdSeconds": 30,
+  "maxDurationSeconds": 0,
+  "url": "",
+  "urlTitle": "",
+  "sounds": {
+    "succeeded": "pushover",
+    "failed": "siren",
+    "interrupted": "cosmic",
+    "permission": "climb"
+  },
+  "messages": {
+    "succeeded": "Your AI task finished after {seconds} seconds.",
+    "failed": "Your AI task failed after {seconds} seconds: {error}",
+    "interrupted": "Your AI task was interrupted after {seconds} seconds.",
+    "permission": "OpenCode is waiting for your permission: {action}"
+  }
+}
