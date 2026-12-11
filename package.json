@@ -1,6 +1,6 @@
 {
   "name": "opencode-away",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pushover 'you were away' notifications for OpenCode sessions",
   "type": "module",
   "license": "MIT",
