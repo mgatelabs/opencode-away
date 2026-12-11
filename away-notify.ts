@@ -337,6 +337,11 @@ export default Plugin.define({
     // Commands
     // -----------------------------------------------------------------
 
+    async function commandStatus(status: { sessionID: string; text: string }): Promise<void> {
+      // Synthetic messages resume the agent by default in OpenCode v2.
+      await ctx.session.synthetic({ ...status, resume: false });
+    }
+
     await ctx.command.transform((editor) => {
       editor.add({
         name: "away",
@@ -351,7 +356,7 @@ export default Plugin.define({
             ({ seconds, device } = parseArguments(prompt.text ?? ""));
           } catch (error) {
             const msg = error instanceof Error ? error.message : String(error);
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text: `**/away** ${msg}`,
             });
@@ -366,7 +371,7 @@ export default Plugin.define({
             device,
           });
 
-          await ctx.session.synthetic({
+          await commandStatus({
             sessionID,
             text:
               `**/away armed.** I'll send a Pushover notification when this ` +
@@ -387,7 +392,7 @@ export default Plugin.define({
 
         execute: async ({ sessionID }) => {
           const removed = armedSessions.delete(sessionID);
-          await ctx.session.synthetic({
+          await commandStatus({
             sessionID,
             text: removed
               ? "**/away-off** Pending Pushover notification cancelled."
@@ -412,7 +417,7 @@ export default Plugin.define({
                 "If you can read this, your Pushover setup works.",
               sound: "pushover",
             });
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text:
                 "**/away-test** Test notification sent — check your device.",
@@ -420,7 +425,7 @@ export default Plugin.define({
           } catch (error) {
             const msg = error instanceof Error ? error.message : String(error);
             console.error("[opencode-away] Test failed:", msg);
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text: `**/away-test** ${msg}`,
             });
@@ -437,7 +442,7 @@ export default Plugin.define({
           const arg = (prompt.text ?? "").trim().toLowerCase();
 
           if (arg !== "" && arg !== "local" && arg !== "global") {
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text:
                 "**/away-init** Usage: `/away-init [local|global]` — " +
@@ -456,7 +461,7 @@ export default Plugin.define({
                 : localPath ?? globalConfigPath;
 
           if (!target) {
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text:
                 "**/away-init** No project directory is available for a local " +
@@ -466,7 +471,7 @@ export default Plugin.define({
           }
 
           if (fs.existsSync(target)) {
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text:
                 `**/away-init** A config file already exists at \`${target}\` — ` +
@@ -479,7 +484,7 @@ export default Plugin.define({
           try {
             writeSampleConfig(target);
             console.log(`[opencode-away] Wrote sample config to ${target}`);
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text:
                 `**/away-init** Wrote a sample config file to \`${target}\`. ` +
@@ -489,7 +494,7 @@ export default Plugin.define({
           } catch (error) {
             const msg = error instanceof Error ? error.message : String(error);
             console.error("[opencode-away] Failed to write config:", msg);
-            await ctx.session.synthetic({
+            await commandStatus({
               sessionID,
               text: `**/away-init** Could not write the config file: ${msg}`,
             });
